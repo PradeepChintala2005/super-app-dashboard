@@ -13,7 +13,6 @@ const TimerWidget = () => {
   const [isAlertActive, setIsAlertActive] = useState(false);
 
   const timerRef = useRef(null);
-  const audioContextRef = useRef(null);
 
   // Clean up timer interval on unmount
   useEffect(() => {
@@ -45,53 +44,11 @@ const TimerWidget = () => {
     };
   }, [isRunning, totalSeconds]);
 
-  // Sound buzzer using Web Audio API (no external file needed)
-  const playBuzzer = () => {
-    try {
-      if (!audioContextRef.current) {
-        audioContextRef.current = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      const ctx = audioContextRef.current;
-      
-      // Tone 1
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(880, ctx.currentTime); // A5 note
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.4);
-
-      // Tone 2 (slight delay)
-      setTimeout(() => {
-        const osc2 = ctx.createOscillator();
-        const gain2 = ctx.createGain();
-        osc2.type = "sine";
-        osc2.frequency.setValueAtTime(880, ctx.currentTime);
-        gain2.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
-        osc2.connect(gain2);
-        gain2.connect(ctx.destination);
-        osc2.start();
-        osc2.stop(ctx.currentTime + 0.4);
-      }, 200);
-
-    } catch (e) {
-      console.warn("Audio Context not supported or allowed yet", e);
-    }
-  };
-
   const triggerAlert = () => {
     setIsAlertActive(true);
-    playBuzzer();
-    const interval = setInterval(playBuzzer, 800);
     setTimeout(() => {
-      clearInterval(interval);
       setIsAlertActive(false);
-    }, 4000); // Alert flashes and plays beep for 4 seconds
+    }, 4000); // Alert flashes for 4 seconds
   };
 
   const handleStartPause = () => {
