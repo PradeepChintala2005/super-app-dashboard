@@ -12,7 +12,6 @@ const movieClient = axios.create({
   baseURL: "https://www.omdbapi.com/",
 });
 
-// Fetch current weather using coordinates or city name
 export const fetchCurrentWeather = async (city, lat = null, lon = null, apiKey) => {
   if (!apiKey) {
     throw new Error("Missing OpenWeatherMap API Key");
@@ -33,7 +32,6 @@ export const fetchCurrentWeather = async (city, lat = null, lon = null, apiKey) 
   }
 };
 
-// Fetch news headlines by category
 export const fetchTopHeadlines = async (category = "general", apiKey) => {
   if (!apiKey) {
     throw new Error("Missing NewsAPI Key");
@@ -50,7 +48,6 @@ export const fetchTopHeadlines = async (category = "general", apiKey) => {
   }
 };
 
-// Search movies list by category query
 export const searchMovieByGenre = async (query, apiKey) => {
   if (!apiKey) {
     throw new Error("Missing OMDB API Key");
@@ -65,7 +62,6 @@ export const searchMovieByGenre = async (query, apiKey) => {
   }
 };
 
-// Fetch full movie details by imdbID
 export const fetchMovieDetails = async (imdbID, apiKey) => {
   if (!apiKey) {
     throw new Error("Missing OMDB API Key");

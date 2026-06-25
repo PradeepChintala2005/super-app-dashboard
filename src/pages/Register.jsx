@@ -59,7 +59,6 @@ const Register = () => {
   const handleFormSubmission = (event) => {
     event.preventDefault();
     if (validateForm()) {
-      // Exclude agreeToTerms from Zustand store
       const { agreeToTerms, ...userData } = formData;
       setUser(userData);
       navigate("/categories");
@@ -68,14 +67,12 @@ const Register = () => {
 
   return (
     <div className="register-container">
-      {/* Left Art Pane */}
       <div className="register-art-pane">
         <div className="register-art-text">
           <h1>Discover new things on Super app</h1>
         </div>
       </div>
 
-      {/* Right Form Pane */}
       <div className="register-form-pane">
         <div className="register-form-wrapper">
           <h1 className="register-logo">Super app</h1>

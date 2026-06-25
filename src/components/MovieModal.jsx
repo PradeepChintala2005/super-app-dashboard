@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { fetchMovieDetails } from "../services/apiServices";
+import { MOCK_MOVIE_DETAILS } from "../utils/mockMovieData";
 
 const OMDB_API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
-import { MOCK_MOVIE_DETAILS } from "../utils/mockMovieData";
-
-// Fallback details if API key is missing or request fails
 const getMockDetails = (movie) => {
   const localMatch = MOCK_MOVIE_DETAILS[movie.imdbID];
   if (localMatch) {
@@ -48,7 +46,6 @@ const MovieModal = ({ movie, onClose }) => {
       try {
         const data = await fetchMovieDetails(movie.imdbID, OMDB_API_KEY);
         if (isMounted) {
-          // If OMDB details failed to fetch properly
           if (data && data.Response === "True") {
             setDetails(data);
           } else {
@@ -72,7 +69,6 @@ const MovieModal = ({ movie, onClose }) => {
     };
   }, [movie]);
 
-  // Close on clicking backdrop
   const handleBackdropClick = (e) => {
     if (e.target.className === "modal-overlay") {
       onClose();
@@ -109,7 +105,6 @@ const MovieModal = ({ movie, onClose }) => {
           ×
         </button>
         
-        {/* Left Side: Poster */}
         <div className="modal-left-img">
           <img
             src={Poster}
@@ -120,7 +115,6 @@ const MovieModal = ({ movie, onClose }) => {
           />
         </div>
 
-        {/* Right Side: Detailed Details */}
         <div className="modal-right-info">
           <h2 className="modal-movie-title">{Title}</h2>
           

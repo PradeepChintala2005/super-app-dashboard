@@ -16,7 +16,6 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-container">
-      {/* Dashboard Top Header */}
       <header className="dashboard-header">
         <h1 className="dashboard-logo">Super app</h1>
         <button onClick={handleBrowseMovies} className="browse-movies-btn">
@@ -24,7 +23,6 @@ const Dashboard = () => {
         </button>
       </header>
 
-      {/* Grid Layout containing widgets */}
       <main className="dashboard-grid">
         <UserProfileWidget />
         <WeatherWidget />

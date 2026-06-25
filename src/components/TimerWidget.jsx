@@ -1,12 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 
 const TimerWidget = () => {
-  // Input settings state
   const [setHours, setSetHours] = useState(0);
   const [setMinutes, setSetMinutes] = useState(0);
   const [setSeconds, setSetSeconds] = useState(0);
 
-  // Active countdown state
   const [totalSeconds, setTotalSeconds] = useState(0);
   const [initialSeconds, setInitialSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
@@ -14,14 +12,12 @@ const TimerWidget = () => {
 
   const timerRef = useRef(null);
 
-  // Clean up timer interval on unmount
   useEffect(() => {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, []);
 
-  // Timer countdown hook
   useEffect(() => {
     if (isRunning && totalSeconds > 0) {
       timerRef.current = setInterval(() => {
@@ -48,7 +44,7 @@ const TimerWidget = () => {
     setIsAlertActive(true);
     setTimeout(() => {
       setIsAlertActive(false);
-    }, 4000); // Alert flashes for 4 seconds
+    }, 4000);
   };
 
   const handleStartPause = () => {
@@ -90,7 +86,6 @@ const TimerWidget = () => {
     if (type === "s") setSetSeconds((s) => (s > 0 ? s - 1 : 59));
   };
 
-  // Convert totalSeconds to display text
   const formatTime = (secs) => {
     const h = Math.floor(secs / 3600);
     const m = Math.floor((secs % 3600) / 60);
@@ -98,9 +93,8 @@ const TimerWidget = () => {
     return `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
   };
 
-  // Circular progress math
-  const radius = 42;
-  const stroke = 5;
+  const radius = 55;
+  const stroke = 6;
   const normalizedRadius = radius - stroke * 2;
   const circumference = normalizedRadius * 2 * Math.PI;
   const strokeDashoffset =
@@ -113,7 +107,6 @@ const TimerWidget = () => {
   return (
     <div className={`widget-card widget-timer ${isAlertActive ? "alert-flash" : ""}`}>
       <div className="timer-content-wrapper">
-        {/* Left Side: Circular Visualizer */}
         <div className="timer-visual-pane">
           <div className="timer-circle-container">
             <svg height={radius * 2} width={radius * 2} className="timer-svg">
@@ -126,7 +119,7 @@ const TimerWidget = () => {
                 cy={radius}
               />
               <circle
-                stroke={isAlertActive ? "#FF3333" : "#FF6A6A"} // Accent color for progress
+                stroke={isAlertActive ? "#FF3333" : "#FF6A6A"}
                 fill="transparent"
                 strokeWidth={stroke + 0.5}
                 strokeDasharray={circumference + " " + circumference}
@@ -143,10 +136,8 @@ const TimerWidget = () => {
           </div>
         </div>
 
-        {/* Right Side: Setup Controls */}
         <div className="timer-controls-pane">
           <div className="timer-settings">
-            {/* Hours */}
             <div className="timer-settings-col">
               <span className="timer-settings-label">Hours</span>
               <button onClick={() => incrementValue("h")} disabled={isRunning} className="timer-arrow-btn">▲</button>
@@ -156,7 +147,6 @@ const TimerWidget = () => {
             
             <span className="timer-colon-divider">:</span>
 
-            {/* Minutes */}
             <div className="timer-settings-col">
               <span className="timer-settings-label">Minutes</span>
               <button onClick={() => incrementValue("m")} disabled={isRunning} className="timer-arrow-btn">▲</button>
@@ -166,7 +156,6 @@ const TimerWidget = () => {
 
             <span className="timer-colon-divider">:</span>
 
-            {/* Seconds */}
             <div className="timer-settings-col">
               <span className="timer-settings-label">Seconds</span>
               <button onClick={() => incrementValue("s")} disabled={isRunning} className="timer-arrow-btn">▲</button>

@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useStore } from "../store/useStore";
 import "../styles/Categories.css";
 
-// SVG Icons for genres
 const ActionIcon = () => (
   <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="category-card-image">
     <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
@@ -97,7 +96,6 @@ const Categories = () => {
 
   return (
     <div className="categories-container">
-      {/* Left Pane */}
       <div className="categories-left-pane">
         <div className="categories-header">
           <h1 className="categories-logo">Super app</h1>
@@ -137,7 +135,6 @@ const Categories = () => {
         </div>
       </div>
 
-      {/* Right Pane - Cards Grid */}
       <div className="categories-right-pane">
         {GENRES.map((genre) => {
           const isSelected = selectedCategories.includes(genre.name);

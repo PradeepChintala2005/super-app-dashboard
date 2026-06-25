@@ -1,6 +1,5 @@
 import { create } from "zustand";
 
-// Setup global state with LocalStorage persistence to survive page refreshes
 export const useStore = create((set) => ({
   user: JSON.parse(localStorage.getItem("super_app_user")) || {
     name: "",

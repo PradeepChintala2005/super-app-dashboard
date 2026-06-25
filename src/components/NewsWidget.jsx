@@ -39,7 +39,6 @@ const NewsWidget = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  // Fetch News articles
   useEffect(() => {
     let isMounted = true;
 
@@ -47,7 +46,6 @@ const NewsWidget = () => {
       setLoading(true);
 
       if (!NEWS_API_KEY) {
-        console.warn("News API key not found. Using high-fidelity demo news articles.");
         setArticles(MOCK_NEWS);
         setLoading(false);
         return;
@@ -55,7 +53,6 @@ const NewsWidget = () => {
 
       try {
         const data = await fetchTopHeadlines("general", NEWS_API_KEY);
-        // Filter out articles without images or titles to keep visual aesthetics premium
         const filtered = data.filter((art) => art.title && art.urlToImage && art.description);
         
         if (isMounted) {
@@ -82,7 +79,6 @@ const NewsWidget = () => {
     };
   }, []);
 
-  // 2-second auto-rotation interval
   useEffect(() => {
     if (articles.length === 0) return;
 
@@ -103,7 +99,6 @@ const NewsWidget = () => {
 
   const currentArticle = articles[currentIndex] || MOCK_NEWS[0];
 
-  // Formatter for publication date
   const formatPublishDate = (dateStr) => {
     try {
       const date = new Date(dateStr);
@@ -123,14 +118,12 @@ const NewsWidget = () => {
 
   return (
     <div className="widget-card widget-news-card">
-      {/* Top Banner Image and Overlay Title */}
       <div className="news-banner-container">
         <img
           src={currentArticle.urlToImage}
           alt={currentArticle.title}
           className="news-banner-img"
           onError={(e) => {
-            // Fallback image if source image fails to load
             e.target.src = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&auto=format&fit=crop";
           }}
         />
@@ -143,7 +136,6 @@ const NewsWidget = () => {
         </div>
       </div>
 
-      {/* Bottom Description Content */}
       <div className="news-body-content">
         <p className="news-description">{currentArticle.description}</p>
         <div className="news-source-footer">

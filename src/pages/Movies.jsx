@@ -9,7 +9,6 @@ import "../styles/Movies.css";
 
 const OMDB_API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
-// Complete high-fidelity mock database for all 8 genres
 const MOCK_MOVIES = {
   Action: [
     { Title: "The Dark Knight", Year: "2008", imdbID: "tt0468569", Poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop" },
@@ -69,7 +68,6 @@ const MOCK_MOVIES = {
   ]
 };
 
-// Genre mappings to OMDB search query terms
 const GENRE_QUERIES = {
   Action: "Batman",
   Comedy: "Superbad",
@@ -96,7 +94,6 @@ const Movies = () => {
       setLoading(true);
 
       if (!OMDB_API_KEY) {
-        console.warn("OMDB API key not found. Using high-fidelity local catalog.");
         setMovieData(MOCK_MOVIES);
         setLoading(false);
         return;
@@ -106,7 +103,6 @@ const Movies = () => {
         const queryTerm = GENRE_QUERIES[genre] || genre;
         try {
           const results = await searchMovieByGenre(queryTerm, OMDB_API_KEY);
-          // Return sliced results (5 movies maximum) mapped to the genre
           return {
             genre,
             movies: results.length > 0 ? results.slice(0, 5) : MOCK_MOVIES[genre] || [],
@@ -158,7 +154,6 @@ const Movies = () => {
   if (loading) {
     return (
       <div className="movies-container">
-        {/* Skeleton Header */}
         <header className="movies-header">
           <div className="movies-logo-group">
             <span className="movies-logo">Super app</span>
@@ -172,7 +167,6 @@ const Movies = () => {
           </div>
         </header>
 
-        {/* Skeleton Rows */}
         <main className="movies-list-wrapper">
           {selectedCategories.map((genre) => (
             <div key={genre} className="movie-row skeleton-row">
@@ -191,7 +185,6 @@ const Movies = () => {
 
   return (
     <div className="movies-container">
-      {/* Top Header Row */}
       <header className="movies-header">
         <div className="movies-logo-group">
           <a href="/dashboard" className="movies-logo">Super app</a>
@@ -206,7 +199,6 @@ const Movies = () => {
         </div>
       </header>
 
-      {/* Movie categories list panel */}
       <main className="movies-list-wrapper">
         {selectedCategories.map((genre) => {
           const movies = movieData[genre] || MOCK_MOVIES[genre] || [];
@@ -227,7 +219,6 @@ const Movies = () => {
         })}
       </main>
 
-      {/* Detailed overlay modal */}
       {selectedMovie && (
         <MovieModal movie={selectedMovie} onClose={handleCloseModal} />
       )}

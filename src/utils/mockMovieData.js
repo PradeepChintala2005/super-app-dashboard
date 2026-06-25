@@ -1,6 +1,4 @@
-// Detailed catalog for local fallbacks to ensure information matches movie titles exactly.
 export const MOCK_MOVIE_DETAILS = {
-  // Action
   "tt0468569": {
     Title: "The Dark Knight",
     Year: "2008",
@@ -62,7 +60,6 @@ export const MOCK_MOVIE_DETAILS = {
     imdbRating: "7.4"
   },
 
-  // Comedy
   "tt1119646": {
     Title: "The Hangover",
     Year: "2009",
@@ -124,7 +121,6 @@ export const MOCK_MOVIE_DETAILS = {
     imdbRating: "7.9"
   },
 
-  // Drama
   "tt0111161": {
     Title: "The Shawshank Redemption",
     Year: "1994",
@@ -186,7 +182,6 @@ export const MOCK_MOVIE_DETAILS = {
     imdbRating: "8.8"
   },
 
-  // Music
   "tt3783958": {
     Title: "La La Land",
     Year: "2016",
@@ -248,7 +243,6 @@ export const MOCK_MOVIE_DETAILS = {
     imdbRating: "7.3"
   },
 
-  // Sports
   "tt1907668": {
     Title: "Rush",
     Year: "2013",
@@ -310,7 +304,6 @@ export const MOCK_MOVIE_DETAILS = {
     imdbRating: "7.3"
   },
 
-  // Thriller
   "tt0114369": {
     Title: "Se7en",
     Year: "1995",
@@ -372,7 +365,6 @@ export const MOCK_MOVIE_DETAILS = {
     imdbRating: "8.1"
   },
 
-  // Fantasy
   "tt0241527": {
     Title: "Harry Potter and the Sorcerer's Stone",
     Year: "2001",
@@ -434,7 +426,6 @@ export const MOCK_MOVIE_DETAILS = {
     imdbRating: "8.2"
   },
 
-  // Romance
   "tt0332280": {
     Title: "The Notebook",
     Year: "2004",
