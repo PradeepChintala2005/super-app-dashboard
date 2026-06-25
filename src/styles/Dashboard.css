@@ -378,6 +378,139 @@
   to { transform: scale(1.05); }
 }
 
+/* Weather Widget Inner Styling */
+.widget-weather-card {
+  padding: 0 !important; /* Spans full height of the container, we want the bar to sit at the edge */
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-header-bar {
+  background-color: #FF7597; /* Hot Pink Figma color */
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 24px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.weather-body-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+}
+
+.weather-main-details {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.weather-icon-img {
+  width: 64px;
+  height: 64px;
+  margin-top: -8px;
+}
+
+.weather-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.weather-condition-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.weather-location-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weather-divider {
+  width: 1px;
+  background-color: var(--border-color);
+  height: 80px;
+  margin: 0 16px;
+}
+
+.weather-temp-display {
+  flex: 1.9;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.weather-temp-value {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+  font-family: var(--font-heading);
+}
+
+.weather-metrics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weather-metric-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-icon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+}
+
+.metric-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.metric-lbl {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+/* Loading helper */
+.widget-weather.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
 /* Responsive Overrides */
 @media (max-width: 1024px) {
   .dashboard-container {
