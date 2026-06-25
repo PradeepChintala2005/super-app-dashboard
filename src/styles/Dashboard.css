@@ -160,6 +160,63 @@
   border-radius: 15px;
 }
 
+/* Notes Widget Inner Styling */
+.widget-notes {
+  background-color: #F1C749; /* Signature Figma Yellow Notes Widget */
+  color: #000000;
+  border: none;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.notes-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.notes-clear-btn {
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+  border-bottom: 1px dashed rgba(0,0,0,0.5);
+  padding-bottom: 1px;
+}
+
+.notes-clear-btn:hover {
+  opacity: 0.7;
+}
+
+.notes-textarea {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  color: #111111;
+  border: none;
+  resize: none;
+  font-size: 16px;
+  line-height: 1.6;
+  outline: none;
+  font-family: var(--font-body);
+}
+
+.notes-textarea::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.notes-footer {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+  margin-top: 10px;
+  font-weight: 500;
+}
+
 /* Responsive Overrides */
 @media (max-width: 1024px) {
   .dashboard-container {
