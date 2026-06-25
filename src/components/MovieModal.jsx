@@ -3,21 +3,29 @@ import { fetchMovieDetails } from "../services/apiServices";
 
 const OMDB_API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
-// Fallback details generator if API key is missing or request fails
+import { MOCK_MOVIE_DETAILS } from "../utils/mockMovieData";
+
+// Fallback details if API key is missing or request fails
 const getMockDetails = (movie) => {
+  const localMatch = MOCK_MOVIE_DETAILS[movie.imdbID];
+  if (localMatch) {
+    return {
+      ...localMatch,
+      Poster: movie.Poster,
+    };
+  }
   return {
     Title: movie.Title,
     Year: movie.Year,
     Rated: "PG-13",
-    Released: `${movie.Year} | Cinema`,
-    Runtime: "142 min",
-    Genre: "Entertainment, Action, Drama",
-    Director: "John Favreau",
-    Writer: "Creative Team",
-    Actors: "Leading Talent, Supporting Lead, Guest Star",
-    Plot: `This critically acclaimed title is highly recommended for you based on your selected preferences. Experiencing a deep storyline, compelling cinematography, and excellent actor performances. Fallback data rendering from Superapp local store.`,
+    Released: `${movie.Year}`,
+    Runtime: "120 min",
+    Genre: "Entertainment",
+    Director: "N/A",
+    Actors: "N/A",
+    Plot: "No description available.",
     Poster: movie.Poster,
-    imdbRating: "8.2",
+    imdbRating: "N/A",
   };
 };
 

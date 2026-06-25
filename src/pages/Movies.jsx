@@ -157,8 +157,34 @@ const Movies = () => {
 
   if (loading) {
     return (
-      <div className="movies-container" style={{ justifyContent: "center", alignItems: "center" }}>
-        <p style={{ color: "var(--text-secondary)" }}>Gathering entertainment catalog details...</p>
+      <div className="movies-container">
+        {/* Skeleton Header */}
+        <header className="movies-header">
+          <div className="movies-logo-group">
+            <span className="movies-logo">Super app</span>
+            <span className="movies-subtitle">Entertainment recommendations</span>
+          </div>
+          <div className="movies-header-right">
+            <button className="back-dashboard-btn" disabled>
+              Back to Dashboard
+            </button>
+            <img src={avatarImg} alt="Profile" className="movies-header-avatar" />
+          </div>
+        </header>
+
+        {/* Skeleton Rows */}
+        <main className="movies-list-wrapper">
+          {selectedCategories.map((genre) => (
+            <div key={genre} className="movie-row skeleton-row">
+              <div className="skeleton-title"></div>
+              <div className="skeleton-cards">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="skeleton-card"></div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </main>
       </div>
     );
   }

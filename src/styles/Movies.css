@@ -97,6 +97,24 @@
   -webkit-overflow-scrolling: touch;
 }
 
+.movie-cards-scroll-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.movie-cards-scroll-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+}
+
+.movie-cards-scroll-container::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+.movie-cards-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
 /* Movie Card styling */
 .movie-card {
   flex: 0 0 200px; /* Locked width for cards in scrollbar */
@@ -111,7 +129,7 @@
 }
 
 .movie-card:hover {
-  transform: translateY(-5px) scale(1.03);
+  transform: translateY(-6px) scale(1.05); /* Enlarge cards by 1.05x on hover */
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), var(--glow);
 }
 
@@ -284,6 +302,41 @@
 .modal-detail-item strong {
   color: var(--text-secondary);
   font-weight: 600;
+}
+
+/* Skeleton Loader CSS */
+.skeleton-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skeleton-title {
+  width: 140px;
+  height: 24px;
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  animation: skeletonPulse 1.5s infinite alternate;
+}
+
+.skeleton-cards {
+  display: flex;
+  gap: 20px;
+  overflow-x: hidden;
+  padding-bottom: 10px;
+}
+
+.skeleton-card {
+  flex: 0 0 200px;
+  height: 338px;
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  animation: skeletonPulse 1.5s infinite alternate;
+}
+
+@keyframes skeletonPulse {
+  from { opacity: 0.3; }
+  to { opacity: 0.6; }
 }
 
 @keyframes fadeIn {
