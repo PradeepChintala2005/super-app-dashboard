@@ -195,4 +195,18 @@
     max-width: 100%;
     margin-bottom: 20px;
   }
+
+  .categories-right-pane {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .categories-container {
+    padding: 20px;
+  }
+
+  .categories-right-pane {
+    grid-template-columns: 1fr;
+  }
 }

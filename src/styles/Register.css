@@ -186,3 +186,32 @@
   from { opacity: 0; transform: translateY(-3px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+@media (max-width: 768px) {
+  .register-container {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  
+  .register-art-pane {
+    flex: none;
+    height: 30vh;
+    min-height: 200px;
+    padding: 30px 20px;
+    justify-content: center;
+  }
+  
+  .register-art-text h1 {
+    font-size: 32px;
+    margin-bottom: 0;
+  }
+  
+  .register-form-pane {
+    flex: none;
+    padding: 30px 20px;
+  }
+  
+  .register-form-wrapper {
+    max-width: 100%;
+  }
+}

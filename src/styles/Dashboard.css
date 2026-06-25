@@ -638,6 +638,76 @@
   .widget-news {
     grid-column: 1 !important;
     grid-row: auto !important;
-    min-height: 200px;
+    min-height: 220px;
+  }
+  
+  .widget-notes {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-widget-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .profile-avatar-container {
+    max-height: 120px;
+    width: 120px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+
+  .profile-details {
+    align-items: center;
+  }
+
+  .profile-text-username {
+    font-size: 24px;
+  }
+
+  .profile-categories-chips {
+    justify-content: center;
+  }
+
+  .weather-body-content {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .weather-divider {
+    display: none;
+  }
+
+  .weather-temp-display {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .timer-content-wrapper {
+    flex-direction: column;
+    padding: 15px 0;
+    gap: 20px;
+  }
+
+  .timer-controls-pane {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .timer-actions {
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .timer-primary-btn, .timer-secondary-btn {
+    flex: 1;
+    max-width: 140px;
+    text-align: center;
   }
 }
